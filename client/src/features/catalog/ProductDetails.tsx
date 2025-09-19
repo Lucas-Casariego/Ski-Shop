@@ -1,22 +1,14 @@
-import { useEffect, useState } from "react";
 import { useParams } from "react-router"
-import type { Product } from "../../app/models/product";
 // import { Grid } from "@mui/material";
 import Grid  from "@mui/material/Grid";
 import { Button, Divider, Table, TableBody, TableCell, TableContainer, TableRow, TextField, Typography } from "@mui/material";
+import { useFetchProductsDetailsQuery } from "./catalogApi";
 
 export default function ProductDetails() {
     const {id} = useParams();
-    const [product, setProduct] = useState<Product | null>();
-    
-    useEffect(() => {
-        fetch(`https://localhost:5001/api/products/${id}`)
-            .then(response => response.json())
-            .then(data => setProduct(data))
-            .catch(error => console.log(error))
-    }, [id])
+    const {data: product, isLoading} = useFetchProductsDetailsQuery(id ? +id : 0) 
 
-    if (!product) return <div>Loading...</div>
+    if (!product || isLoading) return <h1>Loading...</h1>
 
     const productDetails = [
         {label: 'Name', value: product.name},
