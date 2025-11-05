@@ -1,6 +1,6 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import type { Product } from "../../app/models/product";
-import { baseQueryWitErrorHandling } from "../../app/api/baseApi";
+import { baseQueryWithErrorHandling } from "../../app/api/baseApi";
 
 //  #### 1. createApi
 //   Esta es la función principal de RTK Query para definir un "API slice".
@@ -9,9 +9,9 @@ export const catalogApi = createApi({
     // el nombre que tendrá este slice en el store de Redux. (cumple el mismo rol que 'name' en createSlice)
     reducerPath: 'catalogApi',
 //   Le estamos diciendo a createApi: "Para todas las peticiones que definas aquí, no uses un fetch simple, usa nuestra
-//   función baseQueryWitErrorHandling como motor". Gracias a esto, todos los endpoints de este
+//   función baseQueryWithErrorHandling como motor". Gracias a esto, todos los endpoints de este
 //   archivo obtendrán automáticamente la funcionalidad de loading y error handling.
-    baseQuery: baseQueryWitErrorHandling,
+    baseQuery: baseQueryWithErrorHandling,
     // Aquí es donde defines cada llamada a la API como una función.
     endpoints: (builder) => ({
 //      Se define una operación de tipo query (consulta de datos). La función query
@@ -57,7 +57,7 @@ export const {useFetchProductsDetailsQuery, useFetchProductsQuery} = catalogApi
 //    1. El hook useFetchProductsQuery mira dentro del store de Redux, en la porción state.catalogApi.
 //    1. El Middleware Intercepta: El catalogApi.middleware que registramos en store.ts intercepta esta
 //       acción "pending". Su trabajo es ejecutar la función baseQuery que le configuramos
-//       (baseQueryWitErrorHandling).
+//       (baseQueryWithErrorHandling).
 //   `json
 //       "catalogApi": {
 //         "queries": {
